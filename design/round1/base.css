@@ -1,0 +1,9 @@
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{width:1080px;height:700px;overflow:hidden}
+body{font:13px/1.35 "Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.mdl,.cap b,.ic{font-family:"Segoe MDL2 Assets";font-style:normal;font-weight:400}
+.ic{display:inline-grid;place-items:center;border-radius:3px;color:#fff;flex:none;line-height:1}
+.cap{display:flex;height:100%;margin-left:auto}.cap b{width:46px;display:grid;place-items:center;font-size:10px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#w{width:1080px;height:700px;display:grid;overflow:hidden}

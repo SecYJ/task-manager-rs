@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset="utf-8"><title>A Native</title><link rel="stylesheet" href="base.css"><script src="data.js"></script><style>
+#w{grid-template:44px 1fr/204px 1fr;background:#f0f2f5;color:#1b1b1b;border:1px solid #b9bfc7}
+.tb{grid-column:1/3;display:flex;align-items:center;padding-left:16px;gap:12px;font-size:12px}
+.se{margin-left:190px;width:360px;height:30px;background:#fff;border:1px solid #d5d9df;border-bottom-color:#868d96;border-radius:4px;display:flex;align-items:center;gap:9px;padding:0 10px;color:#5f6670}
+nav{padding:6px 6px;display:flex;flex-direction:column;gap:3px}
+nav a{height:38px;border-radius:5px;display:flex;align-items:center;gap:13px;padding:0 10px 0 13px;position:relative;font-size:13.5px}
+nav a .mdl{font-size:16px}nav a.on{background:#e0e5eb}nav a.on:before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:2px;background:#0067c0}
+kbd{margin-left:auto;font:600 11px "Segoe UI";background:#fff;border:1px solid #c3c9d1;border-bottom-width:2px;border-radius:4px;min-width:20px;text-align:center;padding:1px 5px;color:#33383f}
+main{background:#fff;border-radius:8px 0 0 0;border:1px solid #dde1e6;border-width:1px 0 0 1px;display:grid;grid-template-rows:56px 62px 1fr;overflow:hidden}
+.cb{display:flex;align-items:center;padding:0 14px 0 20px;gap:4px}.cb h1{font-size:19px;font-weight:600;margin-right:auto}
+.cb span{display:flex;gap:8px;align-items:center;padding:7px 11px;border-radius:4px}.cb .mdl{font-size:14px;color:#0067c0}
+.cb .end{background:#0067c0;color:#fff}.cb .end .mdl{color:#fff}
+.r,.h{display:grid;grid-template-columns:1fr 88px 96px 108px 112px 88px;align-items:stretch}
+.h{border-bottom:1px solid #dde1e6}.h div{padding:8px 12px 6px;text-align:right;border-left:1px solid #edeff2;color:#565d66;font-size:12px}
+.h div:first-child{text-align:left;border:0;padding-left:20px;align-self:end}.h b{display:block;white-space:nowrap;font-size:17px;font-weight:600;color:#1b1b1b;line-height:1.3}.h .s{color:#0067c0}
+.r{height:29px}.r>div{padding:0 12px;line-height:29px}.r>div:first-child{display:flex;align-items:center;gap:10px;padding-left:20px}
+.r .mdl{font-size:8px;color:#5f6670;width:9px}.r em{font-style:normal;color:#6a717a}
+.g{font-weight:600;font-size:13px;padding:11px 20px 5px;color:#1b1b1b}
+.r.on{position:relative;background:#eaf3fb}.r.on:after{content:"";position:absolute;inset:0 3px 0 6px;border:1.5px solid #0067c0;border-radius:4px}
+</style><div id="w"></div><script>
+const heat=(v,m)=>{const t=Math.min(1,Math.sqrt(v/m));return t<.02?'#f7fafd':`rgba(0,103,192,${(.05+t*.42).toFixed(3)})`};
+const row=(p,i)=>`<div class="r ${p.name=='Blender'?'on':''}"><div><span class="mdl">${p.n>1?'\uE76C':''}</span>${tile(p,18)}<span class="el">${p.name} ${p.n>1?`<em>(${p.n})</em>`:''}</span></div>
+<div class="num" style="background:${heat(p.cpu,40)}">${p.cpu.toFixed(1)}%</div><div class="num" style="background:${heat(p.mem,5000)}">${mem(p.mem)}</div><div class="num" style="background:${heat(p.disk,12)}">${p.disk.toFixed(1)} MB/s</div><div class="num" style="background:${heat(p.net,14)}">${p.net.toFixed(1)} Mbps</div><div class="num" style="background:${heat(p.gpu,60)}">${p.gpu.toFixed(1)}%</div></div>`;
+const by=k=>P.filter(p=>p.kind==k);
+$('#w').innerHTML=`<div class="tb"><span class="mdl" style="font-size:15px">\uE700</span>Task Manager<div class="se"><span class="mdl">\uE721</span>Search by name, publisher or PID</div>${CAP}</div>
+<nav>${TABS.map(([t,g],i)=>`<a class="${i?'':'on'}"><span class="mdl">${g}</span>${t}<kbd>${i+1}</kbd></a>`).join('')}<a style="margin-top:auto"><span class="mdl">\uE115</span>Settings</a></nav>
+<main><div class="cb"><h1>Processes</h1><span><i class="mdl">\uE710</i>Run new task</span><span><i class="mdl">\uEC48</i>Efficiency mode</span><span class="end"><i class="mdl">\uE711</i>End task</span></div>
+<div class="h"><div>Name</div><div class="s"><b>52%</b>CPU ↓</div><div><b>58%</b>Memory</div><div><b>8.1 MB/s</b>Disk</div><div><b>6.3 Mbps</b>Network</div><div><b>48%</b>GPU</div></div>
+<div><div class="g">Apps (6)</div>${by('app').map(row).join('')}<div class="g">Background processes (108)</div>${by('bg').map(row).join('')}</div></main>`;
+</script>

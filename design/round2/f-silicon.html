@@ -1,0 +1,46 @@
+<!DOCTYPE html><meta charset="utf-8"><title>F Silicon</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=block"><link rel="stylesheet" href="base2.css"><script src="data.js"></script><style>
+body{font-family:"IBM Plex Sans Condensed","Segoe UI",sans-serif;color:#f0ece6;font-size:15px}
+#w{background:#15110f}canvas{position:absolute;left:0;top:46px;width:1200px;height:674px}
+.tb{position:absolute;inset:0 0 auto 0;height:46px;display:flex;align-items:center;padding-left:22px;gap:24px;color:#a89f95}.tb a{display:flex;gap:7px}.tb i{font-style:normal;color:#786f66}.tb .on{color:#fff;font-weight:600}.tb .on i{color:#e9b777}
+.l{position:absolute;line-height:1.15;background:rgba(14,10,9,.78);padding:3px 7px 4px;white-space:nowrap;border-radius:2px}.l span{color:#c9beb2;margin-left:6px}
+.pn{position:absolute;background:#15110f;padding:15px 18px;width:464px;height:122px;border-radius:2px;box-shadow:0 0 0 2px #fff;display:grid;grid-template:auto 1fr/1fr auto;align-items:center}
+.pn h2{font-size:27px;font-weight:600;line-height:1}.pn dl{grid-column:1/3;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;grid-auto-flow:column;grid-template-rows:auto auto;gap:1px 20px;align-self:end}.pn dt{color:#b5aa9e;font-size:14.5px}.pn dd{font-weight:600;font-size:18px}
+.pn .e{display:flex;justify-content:space-between;background:#f0ece6;color:#15110f;font-weight:600;padding:6px 12px;border-radius:2px;gap:14px}
+.ft{position:absolute;inset:auto 0 0 0;height:40px;display:flex;align-items:center;gap:26px;padding:0 22px;color:#a89f95}.ft b{color:#f0ece6;font-weight:600;margin-left:6px}
+</style><div id="w"><canvas width="2400" height="1348"></canvas></div><script>
+const c=$('canvas').getContext('2d');c.scale(2,2);const r=rng(11),OK=(l,ch,h,a=1)=>`oklch(${l} ${ch} ${h} / ${a})`;
+function sq(it,x,y,w,h,out=[]){it=it.filter(i=>i.v>0).sort((a,b)=>b.v-a.v);let tot=it.reduce((s,i)=>s+i.v,0);while(it.length&&w>.5&&h>.5){const s=Math.min(w,h),sc=w*h/tot;let row=[],sum=0,best=1e9;for(const i of it){const ns=sum+i.v,L=ns*sc/s,wr=Math.max(...[...row,i].map(j=>{const m=j.v*sc/L;return Math.max(L/m,m/L)}));if(wr>best)break;best=wr;row.push(i);sum=ns}
+ const L=sum*sc/s;let o=0;for(const j of row){const m=j.v*sc/L;out.push(w>=h?{...j,x,y:y+o,w:L,h:m}:{...j,x:x+o,y,w:m,h:L});o+=m}if(w>=h){x+=L;w-=L}else{y+=L;h-=L}it=it.slice(row.length);tot-=sum}return out}
+// one functional block of the chip: base colour, standard-cell rows, SRAM macros, bus lines
+function cell(x,y,w,h,l,ch,hue,g=1){x+=g;y+=g;w-=2*g;h-=2*g;if(w<1||h<1)return;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+ const G=c.createLinearGradient(x,y,x+w,y+h);G.addColorStop(0,OK(l*1.08,ch,hue));G.addColorStop(.55,OK(l*.86,ch*.95,hue+22));G.addColorStop(1,OK(l,ch,hue+58));c.fillStyle=G;c.fillRect(x,y,w,h);
+ for(let yy=y+1;yy<y+h;yy+=2.5){let xx=x;while(xx<x+w){const s=1+r()*9;const q=r();c.fillStyle=q<.42?OK(l*.55,ch*.8,hue+10,.55):q<.72?OK(Math.min(.95,l*1.35),ch*.9,hue-14,.42):'transparent';c.fillRect(xx,yy,s,1.4);xx+=s+.6}}
+ if(w*h>2600){const m=Math.min(9,2+(w*h/7000|0)),put=[];for(let i=0;i<m*6&&put.length<m;i++){const mw=w*(.13+r()*.22),mh=h*(.12+r()*.24),ax=x+4+Math.round(r()*8)/8*(w-mw-8),ay=y+4+Math.round(r()*8)/8*(h-mh-8),hh=hue+(r()<.55?-32:44);if(put.some(q=>ax<q[0]+q[2]+4&&q[0]<ax+mw+4&&ay<q[1]+q[3]+4&&q[1]<ay+mh+4))continue;put.push([ax,ay,mw,mh]);c.fillStyle=OK(l*.78,ch*1.1,hh);c.fillRect(ax,ay,mw,mh);c.fillStyle=OK(Math.min(.96,l*1.4),ch*.8,hh,.4);for(let a=ax;a<ax+mw;a+=3)c.fillRect(a,ay,1,mh);c.fillStyle=OK(l*.4,ch*.6,hh,.55);for(let a=ay;a<ay+mh;a+=4)c.fillRect(ax,a,mw,1);c.strokeStyle=OK(Math.min(.97,l*1.5),ch*.6,hh,.65);c.lineWidth=.8;c.strokeRect(ax+.5,ay+.5,mw-1,mh-1)}
+  for(let i=0;i<3+w/60;i++){c.fillStyle=OK(Math.min(.97,l*1.5),ch*.55,hue-10,.5);r()<.5?c.fillRect(x+r()*w,y,.9,h):c.fillRect(x,y+r()*h,w,.9)}}
+ c.strokeStyle=OK(Math.min(.98,l*1.5),ch*.5,hue,.5);c.lineWidth=1;c.strokeRect(x+.5,y+.5,w-1,h-1);c.restore()}
+const HUE={Blender:52,'Microsoft Edge':205,'Visual Studio Code':250,'Virtual Machine Worker (WSL)':305,'rust-analyzer':12,Spotify:150,'Antimalware Service Executable':90,'Windows kernel':78};
+const lum=v=>.3+.5*Math.sqrt(Math.min(1,v/21.4)),chr=v=>.055+.1*Math.sqrt(Math.min(1,v/21.4));
+const D={x:22,y:24,w:1156,h:626};c.fillStyle='#0b0807';c.fillRect(0,0,1200,674);
+// bond pads around the edge
+for(let i=0;i<82;i++){const x=D.x+6+i*14;for(const y of [5,D.y+D.h+8]){c.fillStyle=OK(.55+r()*.28,.085,78+r()*12);c.fillRect(x,y,9,10)}}for(let i=0;i<44;i++){const y=D.y+6+i*14.1;for(const x of [5,D.x+D.w+8]){c.fillStyle=OK(.55+r()*.28,.085,78+r()*12);c.fillRect(x,y,9,9)}}
+c.fillStyle='#241b17';c.fillRect(D.x-4,D.y-4,D.w+8,D.h+8);
+const used=P.map(p=>({v:p.mem,cpu:p.cpu,name:p.name,p}));let small=[];for(let i=0;i<190;i++)small.push(3+90*Math.pow(r(),4));const ss=small.reduce((a,b)=>a+b),rest=18.6*1024-P.reduce((s,p)=>s+p.mem,0)-2300;
+used.push({v:2300,cpu:1.4,name:'Windows kernel'},{v:rest,cpu:.1,name:'190 idle processes',kids:small.map(s=>s/ss*rest)});
+const uw=D.w*18.6/32,A=sq(used,D.x,D.y,uw,D.h),labels=[];let sel;
+for(const b of A){const h=HUE[b.name]??(170+r()*90),n=b.p?.n||1;
+ if(b.kids)sq(b.kids.map(v=>({v})),b.x+1,b.y+1,b.w-2,b.h-2).forEach(k=>cell(k.x,k.y,k.w,k.h,.27+r()*.13,.05+r()*.03,r()*360,.6));
+ else if(n>3&&b.w>60){const parts=[...Array(n)].map(()=>({v:.25+r()**3*3}));sq(parts,b.x+1,b.y+1,b.w-2,b.h-2).forEach(k=>cell(k.x,k.y,k.w,k.h,lum(b.cpu)*(.75+r()*.42),chr(b.cpu),h+r()*34-17,.7))}
+ else cell(b.x,b.y,b.w,b.h,lum(b.cpu),chr(b.cpu),h);
+ if(b.name=='Blender')sel=b;const ln=b.name.replace('Virtual Machine Worker (WSL)','WSL').replace(' Service Executable','').replace('Visual Studio Code','VS Code');const full=(ln.length+mem(b.v).length)*6.9+34;if(b.h>34&&b.w>full)labels.push([b.x+8,b.y+8,ln,mem(b.v)]);else if(b.h>34&&b.w>ln.length*7+30)labels.push([b.x+8,b.y+8,ln,''])}
+// standby cache = regular SRAM arrays, free = bare silicon
+const sx=D.x+uw+3,sw=D.w-uw-3,sh=D.h*9.6/13.4;const cols=6,rws=5;for(let i=0;i<cols;i++)for(let j=0;j<rws;j++){const w=sw/cols,h=sh/rws,x=sx+i*w+1.5,y=D.y+j*h+1.5,ww=w-3,hh=h-3,hu=195+i*9+j*7;const G=c.createLinearGradient(x,y,x+ww,y+hh);G.addColorStop(0,OK(.3,.055,hu));G.addColorStop(1,OK(.22,.05,hu+50));c.fillStyle=G;c.fillRect(x,y,ww,hh);c.fillStyle=OK(.5,.06,hu,.34);for(let a=x;a<x+ww;a+=2.5)c.fillRect(a,y,.9,hh);c.fillStyle='rgba(6,8,12,.6)';for(let a=y;a<y+hh;a+=5)c.fillRect(x,a,ww,1.1);c.fillStyle=OK(.6,.05,hu+20,.4);c.fillRect(x+ww/2-1,y,2,hh);c.fillRect(x,y+hh/2,ww,1.6)}
+const fy=D.y+sh+2,fh=D.h-sh-2;c.fillStyle='#17110f';c.fillRect(sx,fy,sw,fh);c.fillStyle='rgba(233,183,119,.10)';for(let a=sx+8;a<sx+sw;a+=12)for(let b=fy+8;b<fy+fh;b+=12)c.fillRect(a,b,2,2);
+labels.push([sx+8,D.y+8,'Standby cache','9.6 GB'],[sx+8,fy+8,'Free','3.8 GB']);
+// one light source sweeping across the wafer
+const S=c.createLinearGradient(D.x,D.y,D.x+D.w,D.y+D.h);[[0,'rgba(255,214,160,.13)'],[.25,'rgba(255,150,190,.05)'],[.45,'rgba(120,230,255,.10)'],[.62,'rgba(0,0,0,.04)'],[1,'rgba(0,0,0,.34)']].forEach(s=>S.addColorStop(...s));c.fillStyle=S;c.fillRect(D.x,D.y,D.w,D.h);
+c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(sel.x+1,sel.y+1,sel.w-2,sel.h-2);
+const px=sx+8,py=fy+42;
+$('#w').insertAdjacentHTML('beforeend',`<div class="tb">${TABS.map(([t],i)=>`<a class="${i?'':'on'}"><i>${i+1}</i>${t}</a>`).join('')}${CAP}</div>`+labels.map(l=>`<div class="l" style="left:${l[0]}px;top:${l[1]+46}px;${l[2]=='Blender'?'font-weight:600;':''}">${l[2]}${l[3]?`<span>${l[3]}</span>`:''}</div>`).join('')+
+`<div class="pn" style="left:${px}px;top:${py+46}px"><h2>Blender</h2><div class="e">End task<span>Del</span></div><dl class="num"><dt>Memory</dt><dd>3.0 GB</dd><dt>CPU</dt><dd>21.4%</dd><dt>GPU</dt><dd>38.0%</dd><dt>Running for</dt><dd>2 h 14 min</dd></dl></div>
+<div class="ft"><span>Area is memory, brightness is CPU</span><span style="margin-left:auto">Memory<b>18.6 of 32 GB</b></span><span>CPU<b>52%</b></span><span>GPU<b>48%</b></span><span>Disk<b>8.1 MB/s</b></span><span>Network<b>6.3 Mbps</b></span></div>`);
+</script>

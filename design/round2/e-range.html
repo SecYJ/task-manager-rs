@@ -1,0 +1,41 @@
+<!DOCTYPE html><meta charset="utf-8"><title>E Range</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=block"><link rel="stylesheet" href="base2.css"><script src="data.js"></script><style>
+body{font-family:Figtree,"Segoe UI",sans-serif;color:#e9f1f0}
+#w{background:#07151f}svg{position:absolute;inset:0}
+.tb{position:absolute;inset:0 0 auto 0;height:46px;display:flex;align-items:center;padding-left:28px;gap:26px;color:#9db6bd}
+.tb a{display:flex;gap:7px;align-items:baseline}.tb a i{font-style:normal;font-size:12px;color:#6f8d97}.tb .on{color:#fff;font-weight:600}.tb .on i{color:#ffb79a}
+text{font-family:Figtree,"Segoe UI",sans-serif}
+.ft{position:absolute;inset:auto 0 0 0;height:44px;display:flex;align-items:center;gap:24px;padding:0 28px;font-size:13.5px;color:#8ea7ae}.ft b{color:#e9f1f0;font-weight:600;margin-right:7px}
+.end{margin-left:auto;background:#ffb08d;color:#2a0f08;font-weight:600;padding:6px 14px;border-radius:15px}
+</style><div id="w"></div><script>
+const N=286,X0=250,X1=1096,K=5.7,xs=i=>X0+i*(X1-X0)/(N-1);
+const bump=(i,c,w)=>Math.exp(-((i-c)**2)/(2*w*w)),R=rng(5);
+const SP={'Antimalware Service Executable':[25,190,11],'Windows Search Indexer':[5.5,182,16],'Microsoft Edge':[5,92,12],'System':[2,186,12],'Service Host: Windows Update':[2.2,214,20],'rust-analyzer':[15,46,9],'Visual Studio Code':[6,58,14]};
+let rows=P.filter(p=>p.cpu>=.9||p.name.includes('Update')).map((p,k)=>{let a=hist(p.cpu,N,k+3,.34);const s=SP[p.name];
+ if(s){const n=hist(1,N,k+60,.2);a=a.map((v,i)=>v+s[0]*bump(i,s[1],s[2])*n[i])}
+ if(p.name=='Blender')a=a.map((v,i)=>i<96?.3:i<112?.3+(v-.3)*(i-96)/16:Math.min(v,26.5+Math.sin(i*1.7)*.9));
+ const pk=a.indexOf(Math.max(...a));return{p,a,pk,mx:a[pk]}}).sort((a,b)=>b.mx-a.mx);
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const n=rows.length,B0=372,DY=31,by=i=>B0+i*DY;
+let defs='',g='',lab='';
+rows.forEach((r,i)=>{const t=i/(n-1),b=by(i),rock=mix('#2f6373','#0a1d28',Math.pow(t,.7)),foot=mix('#1d4654','#071720',Math.pow(t,.7));
+ defs+=`<linearGradient id="g${i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${b-168}" y2="${b+30}"><stop offset="0" stop-color="#ffb48f"/><stop offset=".22" stop-color="#e0806f"/><stop offset=".5" stop-color="${mix('#8a5766',rock,.45)}"/><stop offset=".78" stop-color="${rock}"/><stop offset="1" stop-color="${foot}"/></linearGradient>
+ <linearGradient id="s${i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${b-168}" y2="${b}"><stop offset="0" stop-color="#fff0e4"/><stop offset=".45" stop-color="#ffc3a6"/><stop offset="1" stop-color="${mix('#6fa3b1','#2b5564',t)}"/></linearGradient>`;
+ const pts=r.a.map((v,j)=>`${xs(j).toFixed(1)} ${(b-v*K).toFixed(1)}`),ln=`M0 ${b}L${X0-16} ${b}L${pts.join('L')}L${X1+14} ${b}L1200 ${b}`;
+ g+=`<path d="${ln}L1200 760L0 760Z" fill="url(#g${i})"/><path d="${ln}" fill="none" stroke="url(#s${i})" stroke-width="${r.p.name=='Blender'?2:1.2}" stroke-linejoin="round"/>`;
+ const on=r.p.name=='Blender';
+ lab+=`<text x="28" y="${b+20}" font-size="14.5" font-weight="${on?600:500}" fill="${on?'#fff':mix('#e2eeee','#a9c0c5',t)}">${r.p.name.replace('Service Host: ','')}</text><text x="1172" y="${b+20}" text-anchor="end" font-size="14.5" class="num" font-weight="${on?600:500}" fill="${on?'#fff':mix('#e2eeee','#a9c0c5',t)}">${r.p.cpu.toFixed(1)}%</text>`});
+const T=i=>{const s=10*3600+44*60-Math.round((N-1-i)*300/(N-1));return [s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+let peaks='';rows.slice(0,5).forEach((r,i)=>{const x=xs(r.pk),y=by(i)-r.mx*K,ly=[126,214,168,222,0][i];if(!ly)return;const L=x>960,tx=L?x-9:x+9,an=L?'end':'start';
+ peaks+=`<path d="M${x} ${y-5}V${ly-14}" stroke="#d9e8e8" stroke-opacity=".55"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/><text x="${tx}" text-anchor="${an}" y="${ly-2}" font-size="15" font-weight="600" fill="#fff">${r.p.name.replace(' Service Executable','')}</text><text x="${tx}" text-anchor="${an}" y="${ly+15}" font-size="13" fill="#b9d0d4" class="num">${r.mx.toFixed(1)}% at ${T(r.pk).slice(0,5)}</text>`});
+let stars='';for(let i=0;i<190;i++){const x=R()*1200,y=48+R()**1.5*250,b=R();if((x<190&&y<180)||(x>930&&x<1070&&y>90&&y<150)||(x>370&&x<510&&y>140&&y<200)||(x>520&&x<670&&y>195&&y<250)||(x>790&&x<930&&y>100&&y<160)||(x>940&&y>195&&y<250))continue;stars+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.5+b*b*1.1).toFixed(2)}" fill="#dcebf0" opacity="${(.25+b*.6).toFixed(2)}"/>`}
+// moon lit to 58% = memory in use
+const mx=1124,my=118,mr=46,f=.58,k=(2*f-1)*mr;
+const moon=`<circle cx="${mx}" cy="${my}" r="${mr}" fill="#16323f"/><path d="M${mx} ${my-mr}A${mr} ${mr} 0 0 1 ${mx} ${my+mr}A${k} ${mr} 0 0 1 ${mx} ${my-mr}Z" fill="#fbe9d6"/><g fill="#e6cbb4" opacity=".6"><circle cx="${mx+17}" cy="${my-14}" r="7"/><circle cx="${mx+8}" cy="${my+15}" r="5"/><circle cx="${mx+27}" cy="${my+7}" r="3.5"/></g>`;
+const ax=[0,1,2,3,4,5].map(m=>{const x=X0+m*(X1-X0)/5;return `<text x="${x}" y="704" font-size="12.5" fill="#7f9aa2" text-anchor="middle">${m==5?'Now':'10:'+(39+m)}</text>`}).join('');
+$('#w').innerHTML=`<svg width="1200" height="760"><defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#061019"/><stop offset=".25" stop-color="#0c2836"/><stop offset=".55" stop-color="#2c5f6c"/></linearGradient>${defs}</defs><rect width="1200" height="760" fill="url(#sky)"/>${stars}${moon}
+<text x="${mx-60}" y="${my-2}" text-anchor="end" font-size="15" font-weight="600" fill="#fff">Memory 58%</text><text x="${mx-60}" y="${my+16}" text-anchor="end" font-size="13" fill="#b9d0d4">18.6 of 32 GB</text>
+${g}${peaks}${lab}${ax}
+<text x="28" y="96" font-size="30" font-weight="500" fill="#fff">CPU 52%</text><text x="28" y="120" font-size="14" fill="#b9d0d4">GPU 48%</text><text x="28" y="140" font-size="14" fill="#b9d0d4">Disk 8.1 MB/s</text><text x="28" y="160" font-size="14" fill="#b9d0d4">Network 6.3 Mbps</text></svg>
+<div class="tb">${TABS.map(([t],i)=>`<a class="${i?'':'on'}"><i>${i+1}</i>${t}</a>`).join('')}${CAP}</div>
+<div class="ft"><span><b>↑ ↓</b>Choose a process</span><span><b>← →</b>Move through time</span><span><b>/</b>Find</span><span>190 idle processes are the stars</span><span class="end">End Blender</span></div>`;
+</script>

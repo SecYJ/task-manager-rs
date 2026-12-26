@@ -1,0 +1,44 @@
+/* Tokens follow Geist's dark scale: page, raised, hairline, three text steps, one accent */
+:root{--page:#000;--bg:#0a0a0a;--up:#141414;--hov:#1c1c1c;--line:#1f1f1f;--edge:#2e2e2e;--t1:#ededed;--t2:#a1a1a1;--t3:#6f6f6f;--cpu:51,140,237;--mem:231,102,36;--disk:0,168,136;--net:210,142,5;--gpu:226,77,139}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{width:1200px;height:760px;overflow:hidden}
+body{background:var(--page);color:var(--t1);font:13px/20px Geist,"Microsoft YaHei UI","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.mono,kbd{font-family:"Geist Mono",Consolas,monospace}
+svg.lucide{width:16px;height:16px;stroke-width:1.6;flex:none}
+#app{display:grid;grid-template-columns:212px 1fr;height:760px;position:relative}
+.el{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+kbd{font-size:11px;line-height:18px;color:var(--t2);border:1px solid var(--edge);border-radius:4px;padding:0 5px;background:var(--bg);white-space:nowrap}
+/* sidebar */
+aside{padding:10px 10px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;height:32px;padding:0 8px;font-weight:600;font-size:13.5px;letter-spacing:-.1px}
+.brand i{width:18px;height:18px;border-radius:5px;background:#fff;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:4px 0}.brand i b{width:2.5px;background:#000;border-radius:1px}
+.find{display:flex;align-items:center;gap:8px;height:32px;margin:8px 0 12px;padding:0 6px 0 9px;border:1px solid var(--edge);border-radius:7px;color:var(--t2);background:var(--bg)}.find kbd{margin-left:auto;border:0;background:none;color:var(--t3)}
+aside a{display:flex;align-items:center;gap:10px;height:32px;padding:0 9px;border-radius:7px;color:var(--t2)}aside a span{margin-left:auto;color:#5a5a5a;font-size:11.5px}
+aside a.on{background:var(--hov);color:var(--t1);font-weight:500}aside a.on span{color:var(--t2)}
+.lang{display:flex;margin-top:8px;padding:2px;border-radius:7px;background:var(--up);box-shadow:inset 0 0 0 1px var(--line);cursor:default}.lang b{flex:1;text-align:center;font-weight:400;font-size:12.5px;line-height:26px;border-radius:5px;color:var(--t2)}.lang .on{background:#2a2a2a;color:#fff}
+/* header */
+main{background:var(--bg);display:grid;grid-template-rows:52px 1fr;position:relative;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding-left:22px}
+header h1{font-size:15px;font-weight:600;letter-spacing:-.15px;margin-right:8px}
+.cap{display:flex;align-self:stretch;margin-left:8px;color:var(--t2)}.cap svg.lucide{width:44px;height:52px;padding:18px 14px;stroke-width:1.4}.cap svg.lucide:nth-child(2){padding:20px 16px}
+.seg{display:inline-flex;background:var(--up);border-radius:7px;padding:2px;box-shadow:inset 0 0 0 1px var(--line)}.seg span{padding:3px 11px;border-radius:5px;color:var(--t2);font-size:12.5px}.seg .on{background:#2a2a2a;color:#fff}
+.btn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:7px;border:1px solid var(--edge);font-weight:500;font-size:12.5px;background:var(--bg);white-space:nowrap}
+.btn.tr{cursor:default}.btn.tr.on{background:rgba(var(--cpu),.18);border-color:rgba(var(--cpu),.55);color:#cfe4ff}.btn.pri{background:#ededed;color:#0a0a0a;border-color:#ededed}.btn svg.lucide{width:14px;height:14px}
+/* process icons: the program's own, or a quiet glyph when its exe has none */
+.ti{width:22px;height:22px;flex:none;object-fit:contain}.gen{display:grid;place-items:center;color:#8f8f8f}.gen svg.lucide{width:17px;height:17px;stroke-width:1.5}
+/* process table */
+.tb{display:grid;grid-template-rows:98px 1fr;overflow:hidden}
+.row,.th{display:grid;grid-template-columns:1fr repeat(5,116px);padding:0 12px 0 14px}
+.th{border-bottom:1px solid var(--line)}
+.th>div{padding:8px 4px 0;display:flex;flex-direction:column}.th small{font-size:12px;color:var(--t2);padding:0 8px;display:flex;gap:5px;line-height:17px}.th small svg.lucide{width:12px;height:12px;margin-top:2px;color:#fff}
+.th b{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.5px;padding:0 8px}.th b em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--t2);letter-spacing:0;margin-left:3px}.th svg.sp{width:100%;height:38px;margin-top:auto;display:block}
+.gr{display:flex;align-items:center;gap:8px;height:34px;padding:4px 0 0 20px;font-size:12.5px;font-weight:500;color:var(--t1)}.gr svg.lucide{width:13px;height:13px;color:var(--t3)}.gr span{color:var(--t3);font-weight:400}
+.row{height:33px;position:relative}
+.row .nm{display:flex;align-items:center;gap:10px;padding-left:4px;border-radius:7px 0 0 7px}.row .nm>svg.lucide{width:13px;height:13px;color:var(--t3)}.row .nm>s{width:13px;flex:none}.row .nm u{text-decoration:none;color:var(--t3);margin-left:7px;font-size:12px}
+.c{margin:1px;border-radius:5px;text-align:right;padding:0 11px;line-height:31px;font-size:12.5px;font-variant-numeric:tabular-nums}.c em{font-style:normal;opacity:.62;margin-left:3px;font-size:11.5px}.c.z{color:#4d4d4d}
+.row .nm .or{margin-left:9px}.row.kid .nm{padding-left:59px;color:var(--t2);position:relative}.row.kid .nm:before{content:"";position:absolute;left:33px;top:0;bottom:0;width:1px;background:var(--edge)}
+.row.on:before{content:"";position:absolute;inset:0 8px 0 8px;border-radius:7px;background:#1f1f1f;box-shadow:0 0 0 1px #3a3a3a}.row.on>*{position:relative}
+/* floating actions for the selection */
+.fade{position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(rgba(10,10,10,0),#0a0a0a 70%)}
+.act{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:46px;padding:0 7px 0 13px;border-radius:12px;background:#1a1a1a;box-shadow:0 0 0 1px #333,0 16px 40px rgba(0,0,0,.75);white-space:nowrap}
+.act strong{font-weight:500;margin:0 12px 0 9px}.act .g{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:7px;color:#c9c9c9}.act .g svg.lucide{width:14px;height:14px}.act .red{background:#e5484d;color:#fff;font-weight:500}.act .red kbd{background:none;border-color:rgba(255,255,255,.4);color:#fff}

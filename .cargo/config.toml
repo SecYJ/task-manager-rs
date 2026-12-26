@@ -1,0 +1,3 @@
+[env]
+# Precompiled by tools/compile_shaders.py, so the build does not need the Windows SDK.
+GPUI_SHADERS_DIR = { value = "shaders", relative = true }

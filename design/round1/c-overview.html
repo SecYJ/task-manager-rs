@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset="utf-8"><title>C Overview</title><link rel="stylesheet" href="base.css"><script src="data.js"></script><style>
+:root{--g:#0d3037;--p:#123c44;--l:#24535c;--t:#eaf4f3;--m:#a5c3c4;--ice:#9fd8dc;--hot:#ff8552}
+body{font-family:Bahnschrift,"Segoe UI",sans-serif}
+#w{grid-template:40px 1fr/62px 1fr;background:var(--g);color:var(--t);border:1px solid #2d616b}
+.tb{grid-column:1/3;display:flex;align-items:center;padding-left:20px;font-size:13px;color:var(--m)}
+nav{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:2px}nav a{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;align-content:center;gap:3px;color:var(--m);font-size:11px}
+nav a .mdl{font-size:17px}nav a.on{background:var(--ice);color:#0d3037}
+main{display:grid;grid-template:1fr 226px/1fr 212px 300px;gap:10px;padding:2px 12px 12px 4px}
+section{background:var(--p);border-radius:8px;padding:13px 16px;overflow:hidden;display:flex;flex-direction:column}
+h2{font-size:14px;font-weight:400;color:var(--m);display:flex;justify-content:space-between;align-items:baseline}
+.big{font-size:62px;line-height:1;font-weight:300}.big small{font-size:28px}
+.key{display:flex;gap:18px;font-size:12.5px;color:var(--m)}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.cores{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1;margin-top:10px}.cores div{background:#0f353c;border-radius:4px;position:relative;overflow:hidden}.cores i{position:absolute;left:0;right:0;bottom:0;background:#4c959d}.cores span{position:absolute;left:7px;top:5px;font-size:12.5px;color:#fff}
+.li{grid-row:1/3;grid-column:3;padding:13px 8px 8px}.seg{display:flex;gap:2px;margin:10px 8px 8px;background:#0f353c;border-radius:6px;padding:3px}.seg span{flex:1;text-align:center;padding:4px 0;border-radius:4px;font-size:12.5px;color:var(--m)}.seg .on{background:#2b616b;color:#fff}
+.p{height:42px;border-radius:6px;padding:5px 8px 0;display:grid;grid-template-columns:20px 1fr auto;gap:0 9px;align-items:center;font-size:13.5px}
+.p u{grid-column:2/4;height:4px;border-radius:2px;background:#1c4b54;text-decoration:none;overflow:hidden}.p u i{display:block;height:100%;background:var(--ice);border-radius:2px}
+.p.on{background:#1f525c}.p.on u i{background:var(--hot)}
+.bt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;grid-column:1/3}.bt section{padding:12px 14px}.v{font-size:27px;font-weight:300;line-height:1.25}.v small{font-size:14px;color:var(--m)}
+.sm{font-size:12.5px;color:var(--m);margin-top:auto;padding-top:7px}.sm b{color:var(--hot);font-weight:400}
+</style><div id="w"></div><script>
+const cs=[88,41,76,38,91,35,62,29,84,44,71,33,57,26,34,23];
+const cw=456,ch=248,sh=hist(21.4,60,1,.2),ot=hist(30.6,60,9,.3),tot=sh.map((v,i)=>v+ot[i]);
+const mini=(share,rest,max,s)=>{const w=136,h=92,a=hist(share,40,s,.2),b=hist(rest,40,s+4,.4).map((v,i)=>v+a[i]);return `<svg width="${w}" height="${h}" style="margin-top:8px"><path d="${area(b,w,h,max)}" fill="#9fd8dc" opacity=".2"/><path d="${path(b,w,h,max)}" fill="none" stroke="#9fd8dc" stroke-width="2"/>${share?`<path d="${area(a,w,h,max)}" fill="#ff8552"/>`:''}</svg>`};
+const S=[...P].sort((a,b)=>b.cpu-a.cpu).slice(0,12);
+$('#w').innerHTML=`<div class="tb">Task Manager${CAP}</div><nav>${[['Overview','\uF246'],...TABS.slice(0,1),...TABS.slice(2)].map(([t,g],i)=>`<a class="${i?'':'on'}"><span class="mdl">${g}</span>${i+1}</a>`).join('')}<a style="margin-top:auto;margin-bottom:12px"><span class="mdl">\uE115</span></a></nav>
+<main><section><h2>CPU<span>4.31 GHz</span></h2><div style="display:flex;align-items:flex-end;justify-content:space-between;margin:4px 0 14px"><div class="big">52<small>%</small></div><div class="key"><span><i style="background:#ff8552"></i>Blender 21.4%</span><span><i style="background:#9fd8dc"></i>Everything else</span></div></div>
+<svg viewBox="0 0 ${cw} ${ch}" preserveAspectRatio="none" style="flex:1;width:100%;min-height:0">${[0,.25,.5,.75,1].map(t=>`<path d="M0 ${ch*t}H${cw}" stroke="#24535c" vector-effect="non-scaling-stroke"/>`).join('')}<path d="${area(tot,cw,ch,100)}" fill="#9fd8dc" opacity=".22"/><path d="${path(tot,cw,ch,100)}" fill="none" stroke="#9fd8dc" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${area(sh,cw,ch,100)}" fill="#ff8552"/></svg>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#a5c3c4;padding-top:6px"><span>60 seconds ago</span><span>Now</span></div></section>
+<section><h2>16 threads<span>%</span></h2><div class="cores">${cs.map(c=>`<div><i style="height:${c}%"></i><span>${c}</span></div>`).join('')}</div></section>
+<section class="li"><h2 style="padding:0 8px">Using the most</h2><div class="seg"><span class="on">CPU</span><span>Mem</span><span>Disk</span><span>Net</span><span>GPU</span></div>
+${S.map((p,i)=>`<div class="p ${i?'':'on'}">${tile(p,20)}<span class="el">${p.name}</span><span class="num">${p.cpu.toFixed(1)}%</span><u><i style="width:${p.cpu/21.4*100}%"></i></u></div>`).join('')}
+<div style="margin:auto 8px 6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a5c3c4"><span>202 more in Processes</span><span style="background:#ff8552;color:#24100a;border-radius:5px;padding:7px 14px;font-size:13.5px">End task</span></div></section>
+<div class="bt"><section><h2>Memory</h2><div class="v">18.6 <small>/ 32 GB</small></div><div style="flex:1;display:flex;flex-direction:column;gap:2px;margin-top:8px;border-radius:4px;overflow:hidden"><i style="flex:13.4;background:#1c4b54"></i><i style="flex:15.6;background:#4c959d"></i><i style="flex:3;background:#ff8552"></i></div><div class="sm"><b>■</b> Blender 3.0 GB</div></section>
+<section><h2>GPU</h2><div class="v">48<small>%</small></div>${mini(38,10,100,31)}<div class="sm"><b>■</b> Blender 38.0%</div></section>
+<section><h2>Disk</h2><div class="v">8.1 <small>MB/s</small></div>${mini(0,8.1,16,33)}<div class="sm">Blender 0 MB/s</div></section>
+<section><h2>Network</h2><div class="v">6.3 <small>Mbps</small></div>${mini(0,6.3,14,38)}<div class="sm">Blender 0 Mbps</div></section></div></main>`;
+</script>

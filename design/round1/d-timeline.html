@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset="utf-8"><title>D Timeline</title><link rel="stylesheet" href="base.css"><script src="data.js"></script><style>
+#w{grid-template:42px 78px 128px 1fr 34px/1fr;background:#fff;color:#17151a;border:1px solid #b5b0b8}
+.tb{display:flex;align-items:center;padding-left:10px;border-bottom:1px solid #e6e2e8}.tb a{height:100%;display:flex;align-items:center;gap:7px;padding:0 12px;color:#5f5964;position:relative}.tb a i{font-style:normal;font-size:11.5px;color:#7d7783}.tb a.on{color:#17151a;font-weight:600}.tb a.on:after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;background:#b3124f}
+.hd{display:flex;align-items:center;padding:0 20px;gap:22px}.hd h1{font-size:23px;font-weight:600;letter-spacing:-.2px;line-height:1.2}.hd p{color:#5f5964;margin-top:2px}
+.seg{display:flex;border:1px solid #cfc9d2;border-radius:5px;overflow:hidden}.seg span{padding:6px 12px;border-right:1px solid #e0dbe2}.seg span:last-child{border:0}.seg .on{background:#17151a;color:#fff}
+.g{display:grid;grid-template-columns:250px 1fr 84px 84px;position:relative}
+.nm{display:flex;align-items:center;gap:9px;padding:0 10px 0 20px}.v{line-height:23px;padding-right:20px}
+.row{height:23px}.row canvas{display:block;width:660px;height:19px;margin-top:2px}.row.on{background:#f6eef2}.row.on .nm{font-weight:600}
+.ft{display:flex;align-items:center;gap:20px;padding:0 20px;border-top:1px solid #e6e2e8;color:#5f5964;font-size:12px}
+kbd{font:600 11px "Segoe UI";border:1px solid #cfc9d2;border-bottom-width:2px;border-radius:4px;padding:1px 6px;margin-right:6px;color:#17151a}
+</style><div id="w"></div><script>
+const N=165,W=660,CUR=Math.round(N*.66);              // 5 minutes of samples; cursor at the spike
+const bump=(i,c,w)=>Math.exp(-((i-c)**2)/(2*w*w));
+const spike={'Antimalware Service Executable':[25,7],'Windows Search Indexer':[6,8],'Microsoft Edge':[1.5,5],'System':[2,6],'Service Host: Windows Update':[2,14]};
+const H=P.map((p,k)=>{let a=hist(p.cpu,N,k+1,p.name=='Blender'?.16:.5);const s=spike[p.name];if(s)a=a.map((v,i)=>v+s[0]*bump(i,CUR,s[1]));
+ if(p.name=='Blender')a=a.map((v,i)=>i<38?.3:i<44?v*(i-37)/7:v);if(p.name=='rust-analyzer')a=a.map((v,i)=>v+16*bump(i,24,6));if(p.name=='Visual Studio Code')a=a.map((v,i)=>v+6*bump(i,22,7));return a});
+const oth=hist(1.7,N,77,.3),tot=oth.map((v,i)=>Math.min(100,v+H.reduce((s,a)=>s+a[i],0)));
+const at=P.map((p,k)=>({p,h:H[k],v:H[k][CUR]})).sort((a,b)=>b.v-a.v).slice(0,18);
+const T=i=>{const s=10*3600+44*60-Math.round((N-1-i)*300/(N-1));return [s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+const ramp=[[250,247,249],[245,205,220],[232,138,172],[204,52,108],[140,8,58],[74,2,32]];
+const col=v=>{const t=Math.min(1,Math.sqrt(v/45))*(ramp.length-1),i=Math.min(ramp.length-2,t|0),f=t-i;return `rgb(${ramp[i].map((c,j)=>Math.round(c+(ramp[i+1][j]-c)*f))})`};
+const x=i=>i*W/(N-1),cx=x(CUR),top1=at[0];
+$('#w').innerHTML=`<div class="tb">${TABS.map(([t],i)=>`<a class="${i?'':'on'}"><i>${i+1}</i>${t}</a>`).join('')}${CAP}</div>
+<div class="hd"><div style="margin-right:auto"><h1>${T(CUR)}: CPU reached ${Math.round(tot[CUR])}%</h1><p>${top1.p.name} alone took ${top1.v.toFixed(0)}% of the CPU</p></div><div class="seg"><span class="on">CPU</span><span>Memory</span><span>Disk</span><span>Network</span><span>GPU</span></div><div class="seg"><span>1 min</span><span class="on">5 min</span><span>15 min</span></div></div>
+<div class="g"><div style="padding:4px 10px 0 20px"><div style="color:#5f5964">Total CPU now</div><div style="font-size:34px;font-weight:300;line-height:1.15">52%</div></div>
+<svg width="${W}" height="128" style="overflow:visible"><g transform="translate(0 6)">${[0,.5,1].map(t=>`<path d="M0 ${92*t}H${W}" stroke="#e6e2e8"/>`).join('')}<path d="${area(tot,W,92,100)}" fill="#17151a" opacity=".09"/><path d="${path(tot,W,92,100)}" fill="none" stroke="#17151a" stroke-width="1.75"/>
+<circle cx="${cx}" cy="${92-tot[CUR]*.92}" r="5" fill="#b3124f" stroke="#fff" stroke-width="2"/></g>
+${[0,1,2,3,4,5].map((i,k)=>`<text x="${i*W/5}" y="116" font-size="11.5" fill="#5f5964" text-anchor="${k==0?'start':k==5?'end':'middle'}">${k==5?'Now':'10:'+(39+k)}</text>`).join('')}</svg>
+<div class="num" style="align-self:end;padding:0 20px 5px 0;font-size:12px;color:#5f5964">${T(CUR)}</div><div class="num" style="align-self:end;padding:0 20px 5px 0;font-size:12px;color:#5f5964">Now</div></div>
+<div style="position:relative;overflow:hidden">${at.map((r,i)=>`<div class="g row ${i?'':'on'}"><div class="nm">${tile(r.p,15)}<span class="el">${r.p.name}</span></div><canvas width="${W*2}" height="38"></canvas><div class="num v" style="font-weight:600">${r.v.toFixed(1)}%</div><div class="num v" style="color:#5f5964">${r.p.cpu.toFixed(1)}%</div></div>`).join('')}</div>
+<div class="ft"><span><kbd>←</kbd><kbd>→</kbd>Move through time</span><span><kbd>End</kbd>Back to live</span><span><kbd>Del</kbd>End selected task</span><span style="margin-left:auto;display:flex;align-items:center;gap:7px">0%<svg width="110" height="10">${[...Array(22)].map((_,i)=>`<rect x="${i*5}" width="5.2" height="10" fill="${col((i/21)**2*45)}"/>`).join('')}</svg>45% CPU</span></div>
+<i style="position:absolute;left:${1+250+cx-.75}px;top:126px;width:1.5px;height:${700-126-35}px;background:#b3124f"></i>`;
+document.querySelectorAll('canvas').forEach((c,k)=>{const g=c.getContext('2d'),w=W*2/N;at[k].h.forEach((v,i)=>{g.fillStyle=col(v);g.fillRect(Math.floor(i*w),0,Math.ceil(w)+1,38)})});
+</script>
